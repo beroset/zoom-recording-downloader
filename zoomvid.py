@@ -42,6 +42,9 @@ class ZoomConfig:
 
         if self.exists():
             self.load()
+            if self.value("OAuth", "account_id") == "REPLACE_ME":
+                self.edit()
+                sys.exit(0)
         else:
             self.save()
             self.edit()
